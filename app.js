@@ -48,12 +48,13 @@ function applyFilter() {
   const type = el.type.value;
   applied = { type: type, value: value };
 
-  // Prices are compared with 2 decimals, so "4" finds every slot at 4.00
-  // even if the stored value is 4.0012.
+  // Max price: a slot counts when its price is less than or equal to the value, compared exactly
+  // (so 4.003 is NOT counted for "Max 4", same as Excel's <=4).
+  // Exact price: compared with 2 decimals, so "4" finds every slot at 4.00 even if the stored value is 4.0012.
   const target = Math.round(value * 100);
   filtered = allRows.filter(function (r) {
-    const cents = Math.round(r.price * 100);
-    return type === "exact" ? cents === target : cents <= target; // exact price or max price
+    if (type === "exact") return Math.round(r.price * 100) === target;
+    return r.price <= value + 1e-9; // 1e-9 only protects against tiny floating-point errors
   });
 
   render();
