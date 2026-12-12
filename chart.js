@@ -43,7 +43,8 @@ function clampNum(v, lo, hi) {
 }
 
 function hourLabel(h) {
-  return (h % 12 || 12) + (h < 12 ? "a" : "p");
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${pad(h)}.00 - ${pad(h + 1)}.00`;
 }
 
 // Number of rows in each group: 96 time slots, 24 hours or one per month of the data.
@@ -92,7 +93,7 @@ function drawGrid(ctx, pad, w, plotH, top, step, fs) {
   }
 }
 
-// Axis titles: "Time" under the x axis, "Slots" beside the y axis.
+// Axis titles: "Time" under the x axis, "No. of slots" beside the y axis.
 function drawAxisTitles(ctx, pad, w, h, plotW, plotH, xTitle, fs) {
   ctx.fillStyle = COLORS.text;
   ctx.font = "bold " + fs + "px system-ui, sans-serif";
@@ -103,7 +104,7 @@ function drawAxisTitles(ctx, pad, w, h, plotW, plotH, xTitle, fs) {
   ctx.translate(fs + 2, pad.top + plotH / 2);
   ctx.rotate(-Math.PI / 2);
   ctx.textBaseline = "middle";
-  ctx.fillText("Slots", 0, 0);
+  ctx.fillText("No. of slots", 0, 0);
   ctx.restore();
 }
 
@@ -184,7 +185,13 @@ function drawSlots(ctx, w, h, fs) {
 function drawBars(ctx, w, h, mode, fs) {
   const data = countRows(chartRows, mode);
   const small = w < 520;
-  const pad = { left: small ? 56 : 74, right: small ? 10 : 14, top: 20, bottom: fs + 44 };
+  const vertical = mode === "hour"; // hour view: sideways labels, one under every bar
+  const labelFs = fs; // same size as the other text, so the measured label length matches what is drawn
+  ctx.font = labelFs + "px system-ui, sans-serif";
+  const labelLen = vertical
+    ? Math.ceil(Math.max.apply(null, data.labels.map(function (l) { return ctx.measureText(l).width; })))
+    : 0;
+  const pad = { left: small ? 56 : 74, right: small ? 10 : 14, top: 20, bottom: vertical ? labelLen + 38 : fs + 44 };
   const plotW = w - pad.left - pad.right;
   const plotH = h - pad.top - pad.bottom;
 
@@ -200,7 +207,7 @@ function drawBars(ctx, w, h, mode, fs) {
 
   // Show every 2nd, 3rd... label when they would not fit side by side.
   const widest = Math.max.apply(null, data.labels.map(function (l) { return ctx.measureText(l).width; }));
-  const skip = Math.max(1, Math.ceil((widest + 6) / slotW));
+  const skip = vertical ? 1 : Math.max(1, Math.ceil((widest + 6) / slotW));
 
   data.counts.forEach(function (count, i) {
     const x = pad.left + i * slotW + (slotW - barW) / 2;
@@ -211,13 +218,24 @@ function drawBars(ctx, w, h, mode, fs) {
     ctx.fillRect(x, y, barW, barH);
 
     ctx.fillStyle = COLORS.muted;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "top";
-    if (i % skip === 0) ctx.fillText(data.labels[i], x + barW / 2, pad.top + plotH + 8);
+    if (vertical) {
+      ctx.save();
+      ctx.translate(x + barW / 2, pad.top + plotH + 8);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(data.labels[i], 0, 0);
+      ctx.restore();
+    } else if (i % skip === 0) {
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillText(data.labels[i], x + barW / 2, pad.top + plotH + 8);
+    }
 
     const valueText = count.toLocaleString("en-IN");
     if (count > 0 && ctx.measureText(valueText).width + 4 <= barW) { // value above the bar when there is room
       ctx.fillStyle = COLORS.text;
+      ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
       ctx.fillText(valueText, x + barW / 2, y - 3);
     }
@@ -233,7 +251,9 @@ function drawChart() {
   // Height follows the width (same shape on every screen), within sensible limits.
   const h = mode === "slot"
     ? Math.round(clampNum(w * 0.44, 340, 640))
-    : Math.round(clampNum(w * 0.28, 240, 420));
+    : mode === "hour"
+      ? Math.round(clampNum(w * 0.40, 320, 560))
+      : Math.round(clampNum(w * 0.28, 240, 420));
   const fs = Math.round(clampNum(w / 85, 11, 14)); // text size for numbers and axis titles
 
   chartCanvas.style.height = h + "px";

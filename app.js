@@ -34,7 +34,7 @@ function appliedText() {
 // "Percentage of ₹4": shows the value typed in the Price box, updating as the person types.
 function updatePercentLabel() {
   const text = el.value.value.trim();
-  el.percentLabel.textContent = text === "" ? "Percentage" : "Percentage of ₹" + text;
+  el.percentLabel.textContent = text === "" ? "Percentage" : "Resulted Percentage for ₹" + text;
 }
 
 function applyFilter() {

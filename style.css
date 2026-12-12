@@ -5,8 +5,18 @@
   --muted: #6b7488;
   --accent: #2f6fed;
   --border: #dfe4ee;
-  --nav-bg: #0b2a5c; /* menu bar colour (dark blue) */
+  --nav-bg: #0a2552; /* menu bar colour (solid dark blue, used on desktop, iPad and phones) */
   --fotter-bg: #d3d3d3d2; /* bottom line colour (light grey) */
+
+  /* Header picture. Put hero.svg in an "images" folder next to this file. */
+  --hero-image: url("images/hero.svg");
+  /* A blue layer on top of the picture. Off on desktop, switched on for iPad and phones below
+     so the white title stays easy to read. */
+  --hero-overlay: linear-gradient(rgba(11, 42, 92, 0), rgba(11, 42, 92, 0));
+  --hero-position: center;
+
+  /* Picture behind the whole page (the grey area under the header). It fades into --bg at the bottom. */
+  --page-image: url("images/page-bg.svg");
 }
 
 * { box-sizing: border-box; }
@@ -15,17 +25,24 @@
 html {
   font-size: clamp(15px, 0.35vw + 12.5px, 19px);
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   overflow-y: scroll; /* keeps the scrollbar in place so the page does not jump when switching tabs */
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh; /* phones and iPad: the real visible height, even with the browser bars showing */
   display: flex;
   flex-direction: column; /* keeps the bottom line at the bottom of the screen even on short pages */
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--page-image);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% auto;
   color: var(--text);
+  overflow-x: hidden; /* nothing can push the page sideways on a small screen */
 }
 
 .container { flex: 1 0 auto; }
@@ -33,27 +50,51 @@ body {
 /* ---- Bottom line ---- */
 .site-footer {
   flex-shrink: 0;
-  background: var(--card);
-  border-top: 1px solid var(--border);
-  padding: 16px clamp(12px, 2.5vw, 48px);
+  position: relative;
+  background-color: #0b2a5c;
+  background-image:
+    url("images/footer-wave.svg"),
+    linear-gradient(135deg, #0b2a5c 0%, #123f86 55%, #1b5bb5 100%); /* same blue as the header */
+  background-repeat: no-repeat;
+  background-position: center bottom, center;
+  background-size: 100% 100%, cover;
+  padding: 28px clamp(12px, 2.5vw, 48px) 24px;
   text-align: center;
-  color: var(--muted);
+  color: #d6e2f5;
   font-size: 0.9rem;
+  line-height: 1.6;
+}
+/* Thin coloured line on top, in the same colours as the graph lines (max, average, min) */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1a9a4a 0%, #1a9a4a 33.3%, #d63031 33.3%, #d63031 66.6%, #2f6fed 66.6%, #2f6fed 100%);
 }
 .site-footer p { margin: 0; }
+.site-footer p + p { margin-top: 6px; font-size: 0.8rem; color: #9db4d8; }
+.site-footer a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid #5fa8ff;
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.site-footer a:hover, .site-footer a:focus-visible { color: #ffe27a; border-color: #ffe27a; }
 
 /* ---- Header, big title and menu (same look as the EAC site) ---- */
-:root {
-  --hero-image: linear-gradient(135deg, #0b2a5c 0%, #123f86 55%, #1b5bb5 100%); /* replace with url("images/hero.jpg") for a picture */
-}
-
 .header { position: relative; width: 100%; z-index: 110; font-family: "Lato", system-ui, sans-serif; }
 .header * { font-family: inherit; }
 
 .banner {
-  background-image: var(--hero-image);
+  background-color: #0b2a5c; /* shows if the picture does not load */
+  background-image: var(--hero-overlay), var(--hero-image);
   background-size: cover;
-  background-position: center;
+  background-position: var(--hero-position);
   background-repeat: no-repeat;
   width: 100%;
   min-height: 100px;
@@ -83,8 +124,8 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* Desktop menu on top of the big header */
-.banner-menu { width: 100%; order: 2; background: rgba(0, 0, 0, 0.28); border-top: 1px solid rgba(255, 255, 255, 0.22); }
+/* Desktop menu on top of the big header: a solid strip, so the picture does not show through it */
+.banner-menu { width: 100%; order: 2; background: var(--nav-bg); border-top: 1px solid rgba(255, 255, 255, 0.22); }
 .banner-menu-inner { display: flex; justify-content: flex-start; padding: 0 6vw; }
 .nav-pages ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
 .nav-tab { -webkit-tap-highlight-color: transparent; display: flex; align-items: center; padding: 8px 0; margin-right: clamp(20px, 2.5vw, 40px); text-decoration: none; }
@@ -106,7 +147,11 @@ body {
   background: #ddd;
   transition: 0.35s;
 }
-.nav-tab:hover span::before, .nav-tab.active span::before { width: 100%; }
+.nav-tab.active span::before { width: 100%; }
+/* The hover underline only on devices with a mouse, so it does not stay stuck after a tap on a phone or iPad. */
+@media (hover: hover) {
+  .nav-tab:hover span::before { width: 100%; }
+}
 
 /* White menu that slides down after scrolling */
 .sticky-nav {
@@ -137,14 +182,45 @@ body {
 /* Hamburger button: only on phones */
 .menu-toggle { display: none; }
 
-/* Phones: one bar with the title on the left and the 3-line button on the right.
+/* ---- iPad and small laptops (701px to 1024px) ----
+   Same layout as desktop, but a little tighter, with a blue layer on the picture so the title is readable
+   and the picture is shifted to the right where there is more room. */
+@media (min-width: 701px) and (max-width: 1024px) {
+  :root {
+    --hero-overlay: linear-gradient(rgba(11, 42, 92, 0.45), rgba(11, 42, 92, 0.45));
+    --hero-position: 70% center;
+  }
+  body { background-size: auto 700px; background-position: 60% top; }
+  #page1 { padding-left: 4vw; padding-right: 4vw; }
+  #page1 h1 { font-size: clamp(1.5rem, 4.6vw, 2.6rem); }
+  .banner-menu-inner { padding: 0 4vw; }
+  .nav-tab { padding: 10px 0; margin-right: clamp(18px, 3.5vw, 32px); }
+  .nav-tab span { font-size: 15px; }
+  .sticky-nav-holder { padding: 0 3vw 0 4vw; }
+}
+
+/* ---- Phones (700px and below) ----
+   One bar with the title on the left and the 3-line button on the right.
    The menu opens below it. No scroll menu on phones. */
 @media (max-width: 700px) {
+  :root {
+    --hero-overlay: linear-gradient(rgba(11, 42, 92, 0.55), rgba(11, 42, 92, 0.55));
+    --hero-position: 75% center;
+  }
+  body { background-size: auto 600px; background-position: 65% top; }
+
   .sticky-nav { display: none; }
-  .banner { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; min-height: 0; }
+  .banner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 0;
+  }
   .banner-menu, .banner-menu-inner { display: contents; }
   #page1 { order: 1; flex: 1 1 0; min-width: 0; width: auto; padding: 14px 8px 14px 5vw; }
   #page1 h1 { font-size: clamp(1.05rem, 5.6vw, 1.7rem); white-space: nowrap; overflow-wrap: normal; }
+
   .menu-toggle {
     order: 2;
     display: flex;
@@ -153,29 +229,36 @@ body {
     gap: 5px;
     flex: 0 0 auto;
     width: 44px;
-    height: 40px;
+    height: 44px; /* 44px is the smallest comfortable touch size on iPhone */
     margin: 0 5vw 0 0;
     padding: 0 10px;
     background: rgba(255, 255, 255, 0.14);
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 6px;
+    -webkit-tap-highlight-color: transparent;
   }
   .menu-toggle span { display: block; height: 3px; background: #fff; border-radius: 2px; transition: transform 0.25s, opacity 0.2s; }
   .banner-menu.open .menu-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
   .banner-menu.open .menu-toggle span:nth-child(2) { opacity: 0; }
   .banner-menu.open .menu-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  /* The opened menu: a solid colour, so the picture does not show through it */
   .banner-menu .nav-pages {
     order: 3;
     flex: 0 0 100%;
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.35s ease;
-    background: rgba(0, 0, 0, 0.28);
+    background: var(--nav-bg);
   }
   .banner-menu.open .nav-pages { max-height: 300px; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+  .banner-menu .nav-pages ul { width: 100%; }
   .banner-menu .banner-links { flex-direction: column; align-items: flex-start; padding: 6px 5vw 10px; }
-  .banner-links .nav-tab { margin-right: 0; padding: 8px 0; }
+  .banner-links .nav-tab { margin-right: 0; padding: 10px 0; }
   .banner-links .nav-tab span { font-size: 16px; }
+
+  /* 16px text in boxes stops iPhones zooming the page in when a box is tapped */
+  input, select { font-size: 16px; }
 }
 
 /* The page uses the full screen width up to 1760px, then stays centred on very large screens. */
@@ -263,8 +346,6 @@ button.small { padding: 6px 12px; font-size: 0.85rem; }
 .message.ok { color: #1a7f3c; }
 .message.error { color: #c0392b; }
 
-.legend { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
-
 /* Graphs: the width is the card's width; the height is set by the script from that width. */
 .chart-card canvas { display: block; width: 100%; height: 300px; }
 .chart-head {
@@ -315,8 +396,7 @@ button.small { padding: 6px 12px; font-size: 0.85rem; }
 
 [hidden] { display: none !important; }
 
+#rateNote { text-align: center; }
 
-#rateNote {
-  text-align: center;
-}
+/* Small note under a graph (it was defined twice before; this is the one that was in effect) */
 .legend { font-size: 0.8rem; color: var(--muted); margin-top: 8px; text-align: center; }
