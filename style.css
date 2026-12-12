@@ -1,0 +1,322 @@
+:root {
+  --bg: #ebeff5;
+  --card: #ffffff;
+  --text: #1c2333;
+  --muted: #6b7488;
+  --accent: #2f6fed;
+  --border: #dfe4ee;
+  --nav-bg: #0b2a5c; /* menu bar colour (dark blue) */
+  --fotter-bg: #d3d3d3d2; /* bottom line colour (light grey) */
+}
+
+* { box-sizing: border-box; }
+
+/* Everything is sized in rem, and the base size grows gently with the screen (15px on phones, up to 19px on large monitors). */
+html {
+  font-size: clamp(15px, 0.35vw + 12.5px, 19px);
+  -webkit-text-size-adjust: 100%;
+  overflow-y: scroll; /* keeps the scrollbar in place so the page does not jump when switching tabs */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* keeps the bottom line at the bottom of the screen even on short pages */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container { flex: 1 0 auto; }
+
+/* ---- Bottom line ---- */
+.site-footer {
+  flex-shrink: 0;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 16px clamp(12px, 2.5vw, 48px);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.site-footer p { margin: 0; }
+
+/* ---- Header, big title and menu (same look as the EAC site) ---- */
+:root {
+  --hero-image: linear-gradient(135deg, #0b2a5c 0%, #123f86 55%, #1b5bb5 100%); /* replace with url("images/hero.jpg") for a picture */
+}
+
+.header { position: relative; width: 100%; z-index: 110; font-family: "Lato", system-ui, sans-serif; }
+.header * { font-family: inherit; }
+
+.banner {
+  background-image: var(--hero-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+#page1 {
+  order: 1;
+  padding-top: clamp(30px, 3.5vw, 48px);
+  padding-bottom: clamp(18px, 2vw, 28px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: 6vw;
+  padding-right: 6vw;
+  color: #fff;
+}
+#page1 h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.5vw, 4rem);
+  overflow-wrap: anywhere;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Desktop menu on top of the big header */
+.banner-menu { width: 100%; order: 2; background: rgba(0, 0, 0, 0.28); border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.banner-menu-inner { display: flex; justify-content: flex-start; padding: 0 6vw; }
+.nav-pages ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+.nav-tab { -webkit-tap-highlight-color: transparent; display: flex; align-items: center; padding: 8px 0; margin-right: clamp(20px, 2.5vw, 40px); text-decoration: none; }
+.nav-tab span {
+  position: relative;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 32px;
+  text-transform: uppercase;
+}
+.banner-links .nav-tab span { color: #eee; }
+.nav-tab span::before {
+  content: "";
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ddd;
+  transition: 0.35s;
+}
+.nav-tab:hover span::before, .nav-tab.active span::before { width: 100%; }
+
+/* White menu that slides down after scrolling */
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 75px;
+  z-index: 100;
+  transform: translateY(-100%);
+  transition: transform 0.6s cubic-bezier(.77, 0, .175, 1);
+  box-shadow: 0 -6px 10px 5px rgba(0, 0, 0, 0.5);
+}
+.sticky-nav.sticky-appear { transform: translateY(0); }
+.sticky-nav-holder {
+  height: 100%;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5vw 0 25px;
+}
+.nav-brand { color: #004080; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+.stick-menu .nav-tab span { color: #000; }
+.stick-menu .nav-tab span::before { background: #004080; }
+
+/* Hamburger button: only on phones */
+.menu-toggle { display: none; }
+
+/* Phones: one bar with the title on the left and the 3-line button on the right.
+   The menu opens below it. No scroll menu on phones. */
+@media (max-width: 700px) {
+  .sticky-nav { display: none; }
+  .banner { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; min-height: 0; }
+  .banner-menu, .banner-menu-inner { display: contents; }
+  #page1 { order: 1; flex: 1 1 0; min-width: 0; width: auto; padding: 14px 8px 14px 5vw; }
+  #page1 h1 { font-size: clamp(1.05rem, 5.6vw, 1.7rem); white-space: nowrap; overflow-wrap: normal; }
+  .menu-toggle {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 40px;
+    margin: 0 5vw 0 0;
+    padding: 0 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+  }
+  .menu-toggle span { display: block; height: 3px; background: #fff; border-radius: 2px; transition: transform 0.25s, opacity 0.2s; }
+  .banner-menu.open .menu-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .banner-menu.open .menu-toggle span:nth-child(2) { opacity: 0; }
+  .banner-menu.open .menu-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .banner-menu .nav-pages {
+    order: 3;
+    flex: 0 0 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  .banner-menu.open .nav-pages { max-height: 300px; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+  .banner-menu .banner-links { flex-direction: column; align-items: flex-start; padding: 6px 5vw 10px; }
+  .banner-links .nav-tab { margin-right: 0; padding: 8px 0; }
+  .banner-links .nav-tab span { font-size: 16px; }
+}
+
+/* The page uses the full screen width up to 1760px, then stays centred on very large screens. */
+.container {
+  width: 100%;
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: clamp(14px, 2vw, 32px) clamp(12px, 2.5vw, 48px) 48px;
+}
+
+h1 { margin: 0 0 4px; font-size: clamp(1.35rem, 1.2vw + 1rem, 2.1rem); }
+.subtitle { margin: 0 0 20px; color: var(--muted); }
+.description { margin: -12px 0 20px; color: var(--muted); font-size: 0.9rem; }
+.placeholder { color: var(--muted); font-size: 0.95rem; margin: 4px 2px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: clamp(12px, 1.4vw, 22px);
+  margin-bottom: 16px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+input, select {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--text);
+  max-width: 100%;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+button {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { filter: brightness(1.08); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.secondary { background: #e8ecf5; color: var(--text); }
+button.small { padding: 6px 12px; font-size: 0.85rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* Counts and the data download sit inside the filter box, under the Submit / Clear buttons. */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+.summary strong { color: var(--accent); }
+
+.download-row { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+
+.message { margin: 0 0 12px; font-size: 0.9rem; min-height: 1.2em; }
+.message.ok { color: #1a7f3c; }
+.message.error { color: #c0392b; }
+
+.legend { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+
+/* Graphs: the width is the card's width; the height is set by the script from that width. */
+.chart-card canvas { display: block; width: 100%; height: 300px; }
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+.chart-head label { flex-direction: row; align-items: center; gap: 8px; }
+.checks { display: flex; gap: 18px; flex-wrap: wrap; }
+.checks label { color: var(--text); font-size: 0.95rem; cursor: pointer; }
+.checks input { width: 16px; height: 16px; padding: 0; cursor: pointer; accent-color: var(--accent); }
+
+.chart-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 18px; }
+.tool-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Drop-down menu button (Download graph data) */
+.menu { position: relative; }
+.menu-list {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  min-width: 100%;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(28, 35, 51, 0.14);
+  overflow: hidden;
+  z-index: 10;
+}
+.menu-list button {
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  border-radius: 0;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.menu-list button:hover { background: #eef2fa; filter: none; }
+.menu-sub { display: flex; flex-direction: column; max-height: 40vh; overflow-y: auto; background: #f6f8fc; border-top: 1px solid var(--border); }
+.menu-sub button { padding-left: 28px; }
+
+[hidden] { display: none !important; }
+
+
+#rateNote {
+  text-align: center;
+}
+.legend { font-size: 0.8rem; color: var(--muted); margin-top: 8px; text-align: center; }

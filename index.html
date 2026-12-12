@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day Ahead Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <!-- White menu that slides in after scrolling down (all screen sizes) -->
+    <div class="sticky-nav" id="stickyNav">
+      <div class="sticky-nav-holder">
+        <a href="#yearly" class="nav-brand">Day Ahead Market</a>
+        <nav class="nav-pages" aria-label="Sections">
+          <ul class="stick-menu">
+            <li><a class="nav-tab" href="#yearly" data-page="yearly"><span>Yearly Data</span></a></li>
+            <li><a class="nav-tab" href="#analysis" data-page="analysis"><span>Analysis</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Big header: set your picture in style.css (--hero-image) -->
+  <section class="banner">
+    <div id="page1">
+      <h1>Day Ahead Market</h1>
+    </div>
+    <!-- Menu strip under the big title (all screen sizes) -->
+    <div class="banner-menu">
+      <div class="banner-menu-inner">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="bannerNav"><span></span><span></span><span></span></button>
+        <nav class="nav-pages" id="bannerNav" aria-label="Sections">
+          <ul class="banner-links">
+            <li><a class="nav-tab" href="#yearly" data-page="yearly"><span>Yearly Data</span></a></li>
+            <li><a class="nav-tab" href="#analysis" data-page="analysis"><span>Analysis</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="status" class="message" hidden></div>
+
+    <!-- ===== Yearly Data ===== -->
+    <section id="yearlyPage">
+      <h1>Yearly Data</h1>
+      <p class="subtitle" id="subtitle">15-minute slots. Price in ₹ per unit.</p>
+      <p class="description" id="description">Prices are tracked in 15-minute slots: 96 per day.</p>
+
+      <div class="card chart-card">
+        <div class="chart-head">
+          <strong>Average, minimum and maximum rate by 15-minute slot</strong>
+          <div class="chart-tools">
+            <div class="checks">
+              <label><input type="checkbox" id="showAvg" checked> Average</label>
+              <label><input type="checkbox" id="showMin" checked> Min</label>
+              <label><input type="checkbox" id="showMax" checked> Max</label>
+            </div>
+            <div class="tool-buttons">
+              <button type="button" id="rateDownloadPng" class="small secondary" disabled>Download Plot (PNG)</button>
+              <div class="menu">
+                <button type="button" id="rateMenuBtn" class="small secondary" aria-haspopup="true" aria-expanded="false" disabled>Download data (CSV) &#9662;</button>
+                <div class="menu-list" id="rateMenuList" role="menu" hidden>
+                  <button type="button" role="menuitem" data-kind="average">Average data</button>
+                  <button type="button" role="menuitem" data-kind="year">Year data (all months)</button>
+                  <button type="button" role="menuitem" data-kind="monthToggle" aria-expanded="false">Month data &#9662;</button>
+                  <div class="menu-sub" id="rateMonthList" hidden></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <canvas id="rateChart"></canvas>
+        <p class="legend" id="rateNote"></p>
+      </div>
+    </section>
+
+    <!-- ===== Analysis ===== -->
+    <section id="analysisPage" hidden>
+      <h1>Analysis</h1>
+      <p class="subtitle">Choose Max price or Exact price, enter a value and press Submit.</p>
+
+      <form id="filterForm" class="card" novalidate>
+        <div class="filters">
+          <label>Filter by
+            <select id="filterType">
+              <option value="max" selected>Max price</option>
+              <option value="exact">Exact price</option>
+            </select>
+          </label>
+          <label>Price (₹/kWh)
+            <input type="number" id="priceValue" step="0.01" min="0" placeholder="e.g. 4">
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="submitBtn">Submit</button>
+          <button type="button" id="clearBtn" class="secondary">Clear</button>
+        </div>
+
+        <div class="summary">
+          <span>Total Slots: <strong id="totalRows">0</strong></span>
+          <span class="after-submit" hidden>Resulted Slots: <strong id="matchRows">0</strong></span>
+          <span class="after-submit" hidden><span id="percentLabel">Percentage</span>: <strong id="matchPercentage">0</strong>%</span>
+        </div>
+
+        <!-- Shown only after Submit -->
+        <div class="download-row" id="downloadRow" hidden>
+          <button type="button" id="downloadBtn">Download data (CSV)</button>
+        </div>
+      </form>
+
+      <p class="placeholder" id="analysisHint">Press Submit to see the graph and download the data.</p>
+
+      <!-- Shown only after Submit -->
+      <div class="card chart-card" id="resultChartCard" hidden>
+        <div class="chart-head">
+          <strong id="chartTitle">Number of slots by 15-minute time of day</strong>
+          <div class="chart-tools">
+            <label>Group by
+              <select id="chartGroup">
+                <option value="slot">15-minute slot</option>
+                <option value="month">Month</option>
+                <option value="hour">Hour of day</option>
+              </select>
+            </label>
+            <div class="tool-buttons">
+              <button type="button" id="chartDownloadPng" class="small secondary">Download plot (PNG)</button>
+            </div>
+          </div>
+        </div>
+        <canvas id="priceChart"></canvas>
+        <p class="legend" id="chartNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom line of the site: change the text between the <p> tags -->
+  <footer class="site-footer">
+    <p>The data are collected from <a href="https://www.iexindia.com/market-data/day-ahead-market/market-snapshot" target="_blank">IEX India</a>.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="rate-chart.js"></script>
+  <script src="chart.js"></script>
+  <script src="nav.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
