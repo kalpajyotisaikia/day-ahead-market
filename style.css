@@ -17,6 +17,10 @@
 
   /* Picture behind the whole page (the grey area under the header). It fades into --bg at the bottom. */
   --page-image: url("images/page-bg.svg");
+  /* A pale layer over the page picture so the text on top stays easy to read.
+     Higher number (up to 1) = fainter picture, lower number = stronger picture. */
+  --page-wash: linear-gradient(rgba(235, 239, 245, 0.65), rgba(235, 239, 245, 0.65));
+  --text-soft: #3b4559; /* darker grey for the lines under the page heading */
 }
 
 * { box-sizing: border-box; }
@@ -37,10 +41,10 @@ body {
   flex-direction: column; /* keeps the bottom line at the bottom of the screen even on short pages */
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg);
-  background-image: var(--page-image);
+  background-image: var(--page-wash), var(--page-image);
   background-repeat: no-repeat;
-  background-position: center top;
-  background-size: 100% auto;
+  background-position: 0 0, center top;
+  background-size: 100% 100%, 100% auto;
   color: var(--text);
   overflow-x: hidden; /* nothing can push the page sideways on a small screen */
 }
@@ -190,7 +194,7 @@ body {
     --hero-overlay: linear-gradient(rgba(11, 42, 92, 0.45), rgba(11, 42, 92, 0.45));
     --hero-position: 70% center;
   }
-  body { background-size: auto 700px; background-position: 60% top; }
+  body { background-size: 100% 100%, auto 700px; background-position: 0 0, 60% top; }
   #page1 { padding-left: 4vw; padding-right: 4vw; }
   #page1 h1 { font-size: clamp(1.5rem, 4.6vw, 2.6rem); }
   .banner-menu-inner { padding: 0 4vw; }
@@ -207,7 +211,7 @@ body {
     --hero-overlay: linear-gradient(rgba(11, 42, 92, 0.55), rgba(11, 42, 92, 0.55));
     --hero-position: 75% center;
   }
-  body { background-size: auto 600px; background-position: 65% top; }
+  body { background-size: 100% 100%, auto 600px; background-position: 0 0, 65% top; }
 
   .sticky-nav { display: none; }
   .banner {
@@ -270,8 +274,8 @@ body {
 }
 
 h1 { margin: 0 0 4px; font-size: clamp(1.35rem, 1.2vw + 1rem, 2.1rem); }
-.subtitle { margin: 0 0 20px; color: var(--muted); }
-.description { margin: -12px 0 20px; color: var(--muted); font-size: 0.9rem; }
+.subtitle { margin: 0 0 20px; color: var(--text-soft); }
+.description { margin: -12px 0 20px; color: var(--text-soft); font-size: 0.9rem; }
 .placeholder { color: var(--muted); font-size: 0.95rem; margin: 4px 2px; }
 
 .card {
