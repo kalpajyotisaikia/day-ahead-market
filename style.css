@@ -404,3 +404,25 @@ button.small { padding: 6px 12px; font-size: 0.85rem; }
 
 /* Small note under a graph (it was defined twice before; this is the one that was in effect) */
 .legend { font-size: 0.8rem; color: var(--muted); margin-top: 8px; text-align: center; }
+/* ---- Savings page ---- */
+.sv-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.sv-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.sv-grid .sv-col:first-child { padding-right: 24px; }
+.sv-right { padding-left: 24px; border-left: 1px solid var(--border); }
+.sv-bottom { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border); width: calc(50% - 24px); }
+.sv-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9rem) 4.6rem; gap: 10px; align-items: center; }
+.sv-row input { width: 100%; min-width: 0; }
+.sv-row em { font-style: normal; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.sv-total span { font-weight: 700; }
+.sv-total input { background: #eef2fa; font-weight: 700; }
+.sv-heading { margin: 28px 0 12px; }
+@media (max-width: 1024px) {
+  .sv-grid { grid-template-columns: 1fr; gap: 28px; }
+  .sv-grid .sv-col:first-child { padding-right: 0; }
+  .sv-right { padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--border); }
+  .sv-bottom { width: 100%; }
+}
+@media (max-width: 520px) {
+  .sv-row { grid-template-columns: minmax(0, 1fr) 4.6rem; gap: 6px 10px; }
+  .sv-row span { grid-column: 1 / -1; }
+}

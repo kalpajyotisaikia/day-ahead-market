@@ -18,6 +18,7 @@
           <ul class="stick-menu">
             <li><a class="nav-tab" href="#yearly" data-page="yearly"><span>Yearly Data</span></a></li>
             <li><a class="nav-tab" href="#analysis" data-page="analysis"><span>Analysis</span></a></li>
+            <li><a class="nav-tab" href="#savings" data-page="savings"><span>Savings</span></a></li>
           </ul>
         </nav>
       </div>
@@ -37,6 +38,7 @@
           <ul class="banner-links">
             <li><a class="nav-tab" href="#yearly" data-page="yearly"><span>Yearly Data</span></a></li>
             <li><a class="nav-tab" href="#analysis" data-page="analysis"><span>Analysis</span></a></li>
+            <li><a class="nav-tab" href="#savings" data-page="savings"><span>Savings</span></a></li>
           </ul>
         </nav>
       </div>
@@ -137,6 +139,54 @@
         <p class="legend" id="chartNote"></p>
       </div>
     </section>
+
+    <!-- ===== Savings ===== -->
+    <section id="savingsPage" hidden>
+      <h1>Savings</h1>
+      <p class="subtitle">Enter the rates and the quantum to calculate your savings.</p>
+
+      <div class="card">
+        <div class="sv-grid">
+          <div class="sv-col">
+            <label class="sv-row"><span>IEX Price</span>
+              <input type="number" id="svR" step="any" min="0" placeholder="e.g. 4.00"><em>₹/kWh</em></label>
+            <label class="sv-row"><span>Additional Cost</span>
+              <input type="number" id="svA" step="any" min="0" placeholder="e.g. 1.20"><em>₹/kWh</em></label>
+            <label class="sv-row sv-total"><span>Total</span>
+              <input type="text" id="svLanded" readonly tabindex="-1" placeholder="-"><em>₹/kWh</em></label>
+          </div>
+          <div class="sv-col sv-right">
+            <label class="sv-row"><span>Discom Unit Price</span>
+              <input type="number" id="svD" step="any" min="0" placeholder="e.g. 7.50"><em>₹/kWh</em></label>
+            <label class="sv-row"><span>Electricity Duty</span>
+              <input type="number" id="svED" step="any" min="0" placeholder="e.g. 8"><em>%</em></label>
+            <label class="sv-row sv-total"><span>Total</span>
+              <input type="text" id="svDiscom" readonly tabindex="-1" placeholder="-"><em>₹/kWh</em></label>
+          </div>
+        </div>
+        <div class="sv-col sv-bottom">
+          <label class="sv-row"><span>Quantum Purchase</span>
+            <input type="number" id="svQ" step="any" min="0" placeholder="e.g. 1000"><em>kWh</em></label>
+          <label class="sv-row sv-total"><span>Annual Saving</span>
+            <input type="text" id="svAnnual" readonly tabindex="-1" placeholder="-"><em>₹</em></label>
+        </div>
+      </div>
+
+      <h2 class="sv-heading">Plots</h2>
+      <div class="card chart-card">
+        <div class="chart-head">
+          <strong>Monthly Savings Plot</strong>
+          <div class="chart-tools">
+            <div class="tool-buttons">
+              <button type="button" id="svPngBtn" class="small secondary" disabled>Download Plot (PNG)</button>
+              <button type="button" id="svXlsxBtn" class="small" disabled>Download Excel (Daily + Monthly)</button>
+            </div>
+          </div>
+        </div>
+        <canvas id="svChart"></canvas>
+        <p class="legend" id="svNote"></p>
+      </div>
+    </section>
   </main>
 
   <!-- Bottom line of the site: change the text between the <p> tags -->
@@ -147,6 +197,7 @@
   <script src="data.js"></script>
   <script src="rate-chart.js"></script>
   <script src="chart.js"></script>
+  <script src="savings.js"></script>
   <script src="nav.js"></script>
   <script src="app.js"></script>
 </body>

@@ -1,7 +1,8 @@
-// Switches between the Yearly Data and Analysis sections, and runs the white scroll menu.
+// Switches between the Yearly Data, Analysis and Savings sections, and runs the white scroll menu.
 const NAV_PAGES = {
   yearly: document.getElementById("yearlyPage"),
-  analysis: document.getElementById("analysisPage")
+  analysis: document.getElementById("analysisPage"),
+  savings: document.getElementById("savingsPage")
 };
 const stickyNav = document.getElementById("stickyNav");
 const bannerMenu = document.querySelector(".banner-menu");
@@ -16,7 +17,8 @@ let currentKey = "";
 const groupSelect = document.getElementById("chartGroup");
 
 function showPage() {
-  const key = location.hash === "#analysis" ? "analysis" : "yearly";
+  const hash = location.hash.slice(1);
+  const key = Object.prototype.hasOwnProperty.call(NAV_PAGES, hash) ? hash : "yearly";
 
   // Coming back to Analysis: "Group by" always starts again at 15-minute slot.
   if (key === "analysis" && currentKey !== "analysis" && groupSelect.value !== "slot") {

@@ -118,6 +118,7 @@ loadAllData().then(function (result) {
   allRows = result.rows;
   filtered = allRows;
   drawRateChart(allRows); // Yearly Data graph (always uses all data)
+  setSavingsRows(allRows); // Savings page: monthly plot and Excel file
 
   if (allRows.length > 0) { // describe the data that was actually loaded
     const days = allRows.length / 96;
